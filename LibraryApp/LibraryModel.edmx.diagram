@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="df07dd7cacdf49b7ae29a8d2e0c8777a" Name="Diagram1">
+        <EntityTypeShape EntityType="LibraryDBModel.Author" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Category" Width="1.5" PointX="3" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Employee" Width="1.5" PointX="3" PointY="14.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Genre" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Issue" Width="1.5" PointX="7.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Library" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Literature" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Publisher" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.Reader" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.ReadingRoom" Width="1.5" PointX="3" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryDBModel.ReadingRoom_Literature" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <AssociationConnector Association="LibraryDBModel.FK__Reader__ID_Categ__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK_Employee_Library" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK_Literature_Genre" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__Issue__ID_Librar__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__Issue__ID_Reader__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__Issue__ID_Readin__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__ReadingRo__ID_Li__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__Literatur__ID_Pu__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__ReadingRo__ID_Li__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.FK__ReadingRo__ID_Re__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryDBModel.Author_Literature" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

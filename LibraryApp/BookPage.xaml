@@ -1,0 +1,142 @@
+﻿<Page x:Class="LibraryApp.BookPage"
+	  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+	  xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	  xmlns:local="clr-namespace:LibraryApp"
+	  mc:Ignorable="d" 
+	  d:DesignHeight="450" d:DesignWidth="800"
+	  Title="BookPage"
+      IsVisibleChanged="Page_IsVisibleChanged">
+
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="75"></RowDefinition>
+			<RowDefinition Height="*"></RowDefinition>
+			<RowDefinition Height="50"></RowDefinition>
+		</Grid.RowDefinitions>
+
+		<WrapPanel Grid.Row="0" Orientation="Horizontal" 
+                   HorizontalAlignment="Center" VerticalAlignment="Center">
+			<StackPanel Orientation="Horizontal" Margin="5">
+				<TextBlock Text="Поиск:" Margin="5"></TextBlock>
+				<TextBox Width="150" Name="TBoxSearch" 
+                         TextChanged="TBoxSearch_TextChanged" 
+                         VerticalAlignment="Center" FontSize="15"></TextBox>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal" Margin="5">
+				<TextBlock Text="Жанр:" Margin="5"/>
+                <ComboBox Width="150" Name="ComboFilter" 
+                          DisplayMemberPath="GenreName" 
+                          SelectionChanged="ComboFilter_SelectionChanged">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="IsEnabled" 
+                                    Value="{Binding IsEnabled}"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal" Margin="5">
+				<TextBlock Text="Сортировка" Margin="5"></TextBlock>
+				<ComboBox Width="200" Name="ComboSort" 
+                          SelectionChanged="ComboSort_SelectionChanged_1">
+					<TextBlock Text="нет"></TextBlock>
+					<TextBlock Text="по названию(возрастание)"></TextBlock>
+                    <TextBlock Text="по названию(убывание)"></TextBlock>
+                </ComboBox>
+			</StackPanel>
+			<Button Content="Добавить" Name="AddButton"
+                    Click="AddButton_Click"></Button>
+		</WrapPanel>
+
+		<ListView Name="LiteratureListView" Grid.Row="1" 
+                  HorizontalContentAlignment="Stretch" 
+                  Background="#FFFFFF">
+			<ListView.ItemTemplate>
+				<DataTemplate>
+
+					<Grid Margin="2">
+						<Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+						<Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+
+						<Image Grid.RowSpan="5" 
+                               Stretch="UniformToFill" Height="180">
+							<Image.Source>
+								<Binding Path="Image">
+									<Binding.TargetNullValue>
+										<ImageSource>
+											images/book_cap.png
+										</ImageSource>
+									</Binding.TargetNullValue>
+								</Binding>
+							</Image.Source>
+						</Image>
+                        <StackPanel Grid.Column="1" Grid.Row="0" 
+                                    Grid.RowSpan="6">
+                            <TextBlock 
+                                Text="{Binding Title}" 
+                                FontWeight="Bold" 
+                                FontSize="18"/>
+                            <TextBlock 
+                                Text="{Binding AuthorFullName}"
+                                Margin="2"/>
+                            <TextBlock 
+                                Text="{Binding GenreName}"
+                                Margin="2"/>
+                            <TextBlock 
+                                Text="{Binding PagesCount, 
+                                StringFormat=Страниц: {0}}"
+                                Margin="2"/>
+                            <TextBlock 
+                                Text="{Binding PublishYear, 
+                                StringFormat=Год: {0}}"
+                                Margin="2"/>
+                            <TextBlock 
+                                Text="{Binding PublisherName, 
+                                StringFormat=Издатель: {0}}"
+                                Margin="2"/>
+                        </StackPanel>
+
+
+                        <StackPanel Grid.Column="2" Grid.RowSpan="6" 
+                                    VerticalAlignment="Center">
+                            <Button Name="EditBtn" Click="EditBtn_Click" 
+                                    HorizontalAlignment="Right" 
+                                    Content="Редактировать"/>
+                            <Button Name="DeleteBtn" Click="DeleteBtn_Click"
+                                    HorizontalAlignment="Right" 
+                                    Content="Удалить"/>
+                        </StackPanel>
+
+					</Grid>
+
+				</DataTemplate>
+			</ListView.ItemTemplate>
+		</ListView>
+
+		<StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Right">
+
+            <TextBlock Name="TBCount" VerticalAlignment="Center"/>
+            <TextBlock Name="TBAllRecords" VerticalAlignment="Center"/>
+            <TextBlock></TextBlock>
+
+		</StackPanel>
+	</Grid>
+</Page>

@@ -1,0 +1,120 @@
+﻿<Page x:Class="LibraryApp.AddEditPage"
+	  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+	  xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	  xmlns:local="clr-namespace:LibraryApp"
+	  mc:Ignorable="d" 
+	  d:DesignHeight="450" d:DesignWidth="800"
+	  Title="AddEditPage">
+
+	<Grid>
+		<Grid>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition></ColumnDefinition>
+				<ColumnDefinition></ColumnDefinition>
+			</Grid.ColumnDefinitions>
+
+			<Grid.RowDefinitions>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+				<RowDefinition></RowDefinition>
+			</Grid.RowDefinitions>
+
+			<Grid Grid.Column="0" Grid.Row="0" Grid.RowSpan="7">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition></ColumnDefinition>
+					<ColumnDefinition></ColumnDefinition>
+				</Grid.ColumnDefinitions>
+
+				<Grid.RowDefinitions>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+					<RowDefinition></RowDefinition>
+				</Grid.RowDefinitions>
+
+				<TextBlock Text="ID" Name="IdTB"></TextBlock>
+                <TextBox Text="{Binding ID_Literature}" 
+                         IsEnabled="False" 
+                         Grid.Column="1" 
+                         Name="IdTBox"
+                         Margin="5"/>
+
+                <TextBlock Text="Название" Grid.Row="1"/>
+                <TextBox Grid.Column="1" Grid.Row="1" 
+                         Text="{Binding Title}" Margin="5"/>
+
+                <TextBlock Text="Жанр" Grid.Row="2"></TextBlock>
+                <ComboBox Grid.Column="1" Grid.Row="2" 
+                          Name="ComboGenre" 
+                          DisplayMemberPath="DisplayName" 
+                          SelectionChanged="ComboGenre_SelectionChanged"
+                          Margin="5"/>
+
+                <TextBlock Text="Количество страниц" Grid.Row="3"/>
+                <TextBox Grid.Column="1" Grid.Row="3" 
+                         Text="{Binding PagesCount}"
+                         Margin="5"/>
+
+                <TextBlock Text="Год издания" Grid.Row="4"></TextBlock>
+                <TextBox Grid.Column="1" Grid.Row="4" 
+                         Text="{Binding PublishYear}"
+                         Margin="5"/>
+
+                <TextBlock Text="ID Издателя" Grid.Row="5"/>
+                <ComboBox Grid.Column="1" Grid.Row="5" 
+                          Name="ComboPublisher" 
+                          DisplayMemberPath="DisplayName" 
+                          SelectionChanged="ComboPublisher_SelectionChanged"
+                          Margin="5"/>
+
+
+                <TextBlock Text="Авторы:" Grid.Row="6" 
+                           Grid.Column="0" Margin="5"/>
+                <ListBox Grid.Row="6" Grid.Column="1" Grid.RowSpan="2"
+					Name="SelectedAuthorsListBox"
+					DisplayMemberPath="FullName"
+					Height="Auto"
+					IsEnabled="False"/>
+
+                <Button Name="EditAuthorsButton" 
+                        Content="Редактировать авторов"
+                        Click="EditAuthorsButton_Click"
+                        Width="200" Grid.Row="8"/>
+
+
+            </Grid>
+
+			<TextBlock Grid.Row="0" Grid.Column="1"></TextBlock>
+
+			<Image Name="LiteratureImage" Grid.Column="1" 
+                   Grid.Row="1" Grid.RowSpan="5" 
+                   Stretch="UniformToFill" Width="200" 
+                   MaxHeight="250">
+				<Image.Source>
+					<Binding Path="Image">
+						<Binding.TargetNullValue>
+							<ImageSource>images/book_cap.png</ImageSource>
+						</Binding.TargetNullValue>
+					</Binding>
+				</Image.Source>
+			</Image>
+
+            <Button Name="PhotoPathButton" Grid.Column="1" Grid.Row="6" 
+                    Content="Изменить фото" Click="PhotoPathButton_Click"/>
+            <Button Name="SaveButton" HorizontalAlignment="Right" 
+                    Grid.Column="1" Grid.Row="7" 
+                    Click="SaveButton_Click" Content="Сохранить"/>
+        </Grid>
+	</Grid>
+</Page>

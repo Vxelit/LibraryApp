@@ -1,0 +1,808 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище LibraryDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Author">
+          <Key>
+            <PropertyRef Name="ID_Author" />
+          </Key>
+          <Property Name="ID_Author" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Author_Literature">
+          <Key>
+            <PropertyRef Name="ID_Literature" />
+            <PropertyRef Name="ID_Author" />
+          </Key>
+          <Property Name="ID_Literature" Type="int" Nullable="false" />
+          <Property Name="ID_Author" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="ID_Category" />
+          </Key>
+          <Property Name="ID_Category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="DepositDiscount" Type="int" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="ID_Employee" />
+          </Key>
+          <Property Name="ID_Employee" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ID_Library" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Genre">
+          <Key>
+            <PropertyRef Name="ID_Genre" />
+          </Key>
+          <Property Name="ID_Genre" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GenreName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Issue">
+          <Key>
+            <PropertyRef Name="ID_Issue" />
+          </Key>
+          <Property Name="ID_Issue" Type="int" Nullable="false" />
+          <Property Name="ID_Reader" Type="int" Nullable="false" />
+          <Property Name="ID_ReadingRoom_Literature" Type="int" Nullable="false" />
+          <Property Name="ID_Library" Type="int" Nullable="false" />
+          <Property Name="IssueDate" Type="date" Nullable="false" />
+          <Property Name="EndIssueDate" Type="date" Nullable="false" />
+          <Property Name="Deposit" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="ReturnDate" Type="date" />
+        </EntityType>
+        <EntityType Name="Library">
+          <Key>
+            <PropertyRef Name="ID_Library" />
+          </Key>
+          <Property Name="ID_Library" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LibraryName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Street" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="House" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PostalCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="StartTime" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="EndTime" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Literature">
+          <Key>
+            <PropertyRef Name="ID_Literature" />
+          </Key>
+          <Property Name="ID_Literature" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PublishYear" Type="int" Nullable="false" />
+          <Property Name="PagesCount" Type="int" />
+          <Property Name="ID_Publisher" Type="int" Nullable="false" />
+          <Property Name="Image" Type="nvarchar" MaxLength="100" />
+          <Property Name="ID_Genre" Type="int" />
+        </EntityType>
+        <EntityType Name="Publisher">
+          <Key>
+            <PropertyRef Name="ID_Publisher" />
+          </Key>
+          <Property Name="ID_Publisher" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PublisherName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Reader">
+          <Key>
+            <PropertyRef Name="ID_Reader" />
+          </Key>
+          <Property Name="ID_Reader" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+          <Property Name="BirthDate" Type="date" Nullable="false" />
+          <Property Name="WorkPlace" Type="nvarchar" MaxLength="100" />
+          <Property Name="RegistrationDate" Type="date" Nullable="false" />
+          <Property Name="ID_Category" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReadingRoom">
+          <Key>
+            <PropertyRef Name="ID_ReadingRoom" />
+          </Key>
+          <Property Name="ID_ReadingRoom" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Library" Type="int" Nullable="false" />
+          <Property Name="RoomName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SeatsCount" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReadingRoom_Literature">
+          <Key>
+            <PropertyRef Name="ID_ReadingRoom_Literature" />
+          </Key>
+          <Property Name="ID_ReadingRoom_Literature" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_ReadingRoom" Type="int" Nullable="false" />
+          <Property Name="ID_Literature" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Author_Li__ID_Au__797309D9">
+          <End Role="Author" Type="Self.Author" Multiplicity="1" />
+          <End Role="Author_Literature" Type="Self.Author_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Author">
+              <PropertyRef Name="ID_Author" />
+            </Principal>
+            <Dependent Role="Author_Literature">
+              <PropertyRef Name="ID_Author" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Author_Li__ID_Li__787EE5A0">
+          <End Role="Literature" Type="Self.Literature" Multiplicity="1" />
+          <End Role="Author_Literature" Type="Self.Author_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Principal>
+            <Dependent Role="Author_Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Librar__08B54D69">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Reader__06CD04F7">
+          <End Role="Reader" Type="Self.Reader" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reader">
+              <PropertyRef Name="ID_Reader" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_Reader" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Readin__07C12930">
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_ReadingRoom_Literature" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_ReadingRoom_Literature" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Literatur__ID_Pu__72C60C4A">
+          <End Role="Publisher" Type="Self.Publisher" Multiplicity="1" />
+          <End Role="Literature" Type="Self.Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Publisher">
+              <PropertyRef Name="ID_Publisher" />
+            </Principal>
+            <Dependent Role="Literature">
+              <PropertyRef Name="ID_Publisher" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reader__ID_Categ__6E01572D">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Reader" Type="Self.Reader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="ID_Category" />
+            </Principal>
+            <Dependent Role="Reader">
+              <PropertyRef Name="ID_Category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Li__6383C8BA">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="ReadingRoom" Type="Self.ReadingRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="ReadingRoom">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Li__7D439ABD">
+          <End Role="Literature" Type="Self.Literature" Multiplicity="1" />
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Principal>
+            <Dependent Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Re__7C4F7684">
+          <End Role="ReadingRoom" Type="Self.ReadingRoom" Multiplicity="1" />
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReadingRoom">
+              <PropertyRef Name="ID_ReadingRoom" />
+            </Principal>
+            <Dependent Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_ReadingRoom" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Library">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Literature_Genre">
+          <End Role="Genre" Type="Self.Genre" Multiplicity="0..1" />
+          <End Role="Literature" Type="Self.Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Genre">
+              <PropertyRef Name="ID_Genre" />
+            </Principal>
+            <Dependent Role="Literature">
+              <PropertyRef Name="ID_Genre" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище LibraryDBModelContainer">
+          <EntitySet Name="Author" EntityType="Self.Author" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Author_Literature" EntityType="Self.Author_Literature" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Genre" EntityType="Self.Genre" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Issue" EntityType="Self.Issue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Library" EntityType="Self.Library" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Literature" EntityType="Self.Literature" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Publisher" EntityType="Self.Publisher" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reader" EntityType="Self.Reader" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReadingRoom" EntityType="Self.ReadingRoom" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReadingRoom_Literature" EntityType="Self.ReadingRoom_Literature" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Author_Li__ID_Au__797309D9" Association="Self.FK__Author_Li__ID_Au__797309D9">
+            <End Role="Author" EntitySet="Author" />
+            <End Role="Author_Literature" EntitySet="Author_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Author_Li__ID_Li__787EE5A0" Association="Self.FK__Author_Li__ID_Li__787EE5A0">
+            <End Role="Literature" EntitySet="Literature" />
+            <End Role="Author_Literature" EntitySet="Author_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Librar__08B54D69" Association="Self.FK__Issue__ID_Librar__08B54D69">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Reader__06CD04F7" Association="Self.FK__Issue__ID_Reader__06CD04F7">
+            <End Role="Reader" EntitySet="Reader" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Readin__07C12930" Association="Self.FK__Issue__ID_Readin__07C12930">
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Literatur__ID_Pu__72C60C4A" Association="Self.FK__Literatur__ID_Pu__72C60C4A">
+            <End Role="Publisher" EntitySet="Publisher" />
+            <End Role="Literature" EntitySet="Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reader__ID_Categ__6E01572D" Association="Self.FK__Reader__ID_Categ__6E01572D">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Reader" EntitySet="Reader" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Li__6383C8BA" Association="Self.FK__ReadingRo__ID_Li__6383C8BA">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="ReadingRoom" EntitySet="ReadingRoom" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Li__7D439ABD" Association="Self.FK__ReadingRo__ID_Li__7D439ABD">
+            <End Role="Literature" EntitySet="Literature" />
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Re__7C4F7684" Association="Self.FK__ReadingRo__ID_Re__7C4F7684">
+            <End Role="ReadingRoom" EntitySet="ReadingRoom" />
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Library" Association="Self.FK_Employee_Library">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Literature_Genre" Association="Self.FK_Literature_Genre">
+            <End Role="Genre" EntitySet="Genre" />
+            <End Role="Literature" EntitySet="Literature" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LibraryDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Author">
+          <Key>
+            <PropertyRef Name="ID_Author" />
+          </Key>
+          <Property Name="ID_Author" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Literature" Relationship="Self.Author_Literature" FromRole="Author" ToRole="Literature" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="ID_Category" />
+          </Key>
+          <Property Name="ID_Category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepositDiscount" Type="Int32" />
+          <NavigationProperty Name="Reader" Relationship="Self.FK__Reader__ID_Categ__6E01572D" FromRole="Category" ToRole="Reader" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="ID_Employee" />
+          </Key>
+          <Property Name="ID_Employee" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ID_Library" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Library" Relationship="Self.FK_Employee_Library" FromRole="Employee" ToRole="Library" />
+        </EntityType>
+        <EntityType Name="Genre">
+          <Key>
+            <PropertyRef Name="ID_Genre" />
+          </Key>
+          <Property Name="ID_Genre" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GenreName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Literature" Relationship="Self.FK_Literature_Genre" FromRole="Genre" ToRole="Literature" />
+        </EntityType>
+        <EntityType Name="Issue">
+          <Key>
+            <PropertyRef Name="ID_Issue" />
+          </Key>
+          <Property Name="ID_Issue" Type="Int32" Nullable="false" />
+          <Property Name="ID_Reader" Type="Int32" Nullable="false" />
+          <Property Name="ID_ReadingRoom_Literature" Type="Int32" Nullable="false" />
+          <Property Name="ID_Library" Type="Int32" Nullable="false" />
+          <Property Name="IssueDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndIssueDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Deposit" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Library" Relationship="Self.FK__Issue__ID_Librar__08B54D69" FromRole="Issue" ToRole="Library" />
+          <NavigationProperty Name="Reader" Relationship="Self.FK__Issue__ID_Reader__06CD04F7" FromRole="Issue" ToRole="Reader" />
+          <NavigationProperty Name="ReadingRoom_Literature" Relationship="Self.FK__Issue__ID_Readin__07C12930" FromRole="Issue" ToRole="ReadingRoom_Literature" />
+        </EntityType>
+        <EntityType Name="Library">
+          <Key>
+            <PropertyRef Name="ID_Library" />
+          </Key>
+          <Property Name="ID_Library" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LibraryName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Street" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="House" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PostalCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StartTime" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EndTime" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK_Employee_Library" FromRole="Library" ToRole="Employee" />
+          <NavigationProperty Name="Issue" Relationship="Self.FK__Issue__ID_Librar__08B54D69" FromRole="Library" ToRole="Issue" />
+          <NavigationProperty Name="ReadingRoom" Relationship="Self.FK__ReadingRo__ID_Li__6383C8BA" FromRole="Library" ToRole="ReadingRoom" />
+        </EntityType>
+        <EntityType Name="Literature">
+          <Key>
+            <PropertyRef Name="ID_Literature" />
+          </Key>
+          <Property Name="ID_Literature" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PublishYear" Type="Int32" Nullable="false" />
+          <Property Name="PagesCount" Type="Int32" />
+          <Property Name="ID_Publisher" Type="Int32" Nullable="false" />
+          <Property Name="Image" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ID_Genre" Type="Int32" />
+          <NavigationProperty Name="Genre" Relationship="Self.FK_Literature_Genre" FromRole="Literature" ToRole="Genre" />
+          <NavigationProperty Name="Publisher" Relationship="Self.FK__Literatur__ID_Pu__72C60C4A" FromRole="Literature" ToRole="Publisher" />
+          <NavigationProperty Name="ReadingRoom_Literature" Relationship="Self.FK__ReadingRo__ID_Li__7D439ABD" FromRole="Literature" ToRole="ReadingRoom_Literature" />
+          <NavigationProperty Name="Author" Relationship="Self.Author_Literature" FromRole="Literature" ToRole="Author" />
+        </EntityType>
+        <EntityType Name="Publisher">
+          <Key>
+            <PropertyRef Name="ID_Publisher" />
+          </Key>
+          <Property Name="ID_Publisher" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PublisherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Literature" Relationship="Self.FK__Literatur__ID_Pu__72C60C4A" FromRole="Publisher" ToRole="Literature" />
+        </EntityType>
+        <EntityType Name="Reader">
+          <Key>
+            <PropertyRef Name="ID_Reader" />
+          </Key>
+          <Property Name="ID_Reader" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="WorkPlace" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegistrationDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ID_Category" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Category" Relationship="Self.FK__Reader__ID_Categ__6E01572D" FromRole="Reader" ToRole="Category" />
+          <NavigationProperty Name="Issue" Relationship="Self.FK__Issue__ID_Reader__06CD04F7" FromRole="Reader" ToRole="Issue" />
+        </EntityType>
+        <EntityType Name="ReadingRoom">
+          <Key>
+            <PropertyRef Name="ID_ReadingRoom" />
+          </Key>
+          <Property Name="ID_ReadingRoom" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Library" Type="Int32" Nullable="false" />
+          <Property Name="RoomName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SeatsCount" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Library" Relationship="Self.FK__ReadingRo__ID_Li__6383C8BA" FromRole="ReadingRoom" ToRole="Library" />
+          <NavigationProperty Name="ReadingRoom_Literature" Relationship="Self.FK__ReadingRo__ID_Re__7C4F7684" FromRole="ReadingRoom" ToRole="ReadingRoom_Literature" />
+        </EntityType>
+        <EntityType Name="ReadingRoom_Literature">
+          <Key>
+            <PropertyRef Name="ID_ReadingRoom_Literature" />
+          </Key>
+          <Property Name="ID_ReadingRoom_Literature" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_ReadingRoom" Type="Int32" Nullable="false" />
+          <Property Name="ID_Literature" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Issue" Relationship="Self.FK__Issue__ID_Readin__07C12930" FromRole="ReadingRoom_Literature" ToRole="Issue" />
+          <NavigationProperty Name="Literature" Relationship="Self.FK__ReadingRo__ID_Li__7D439ABD" FromRole="ReadingRoom_Literature" ToRole="Literature" />
+          <NavigationProperty Name="ReadingRoom" Relationship="Self.FK__ReadingRo__ID_Re__7C4F7684" FromRole="ReadingRoom_Literature" ToRole="ReadingRoom" />
+        </EntityType>
+        <Association Name="FK__Reader__ID_Categ__6E01572D">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Reader" Type="Self.Reader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="ID_Category" />
+            </Principal>
+            <Dependent Role="Reader">
+              <PropertyRef Name="ID_Category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Library">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Literature_Genre">
+          <End Role="Genre" Type="Self.Genre" Multiplicity="0..1" />
+          <End Role="Literature" Type="Self.Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Genre">
+              <PropertyRef Name="ID_Genre" />
+            </Principal>
+            <Dependent Role="Literature">
+              <PropertyRef Name="ID_Genre" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Librar__08B54D69">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Reader__06CD04F7">
+          <End Role="Reader" Type="Self.Reader" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reader">
+              <PropertyRef Name="ID_Reader" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_Reader" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Issue__ID_Readin__07C12930">
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_ReadingRoom_Literature" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ID_ReadingRoom_Literature" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Li__6383C8BA">
+          <End Role="Library" Type="Self.Library" Multiplicity="1" />
+          <End Role="ReadingRoom" Type="Self.ReadingRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Library">
+              <PropertyRef Name="ID_Library" />
+            </Principal>
+            <Dependent Role="ReadingRoom">
+              <PropertyRef Name="ID_Library" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Literatur__ID_Pu__72C60C4A">
+          <End Role="Publisher" Type="Self.Publisher" Multiplicity="1" />
+          <End Role="Literature" Type="Self.Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Publisher">
+              <PropertyRef Name="ID_Publisher" />
+            </Principal>
+            <Dependent Role="Literature">
+              <PropertyRef Name="ID_Publisher" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Li__7D439ABD">
+          <End Role="Literature" Type="Self.Literature" Multiplicity="1" />
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Principal>
+            <Dependent Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_Literature" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReadingRo__ID_Re__7C4F7684">
+          <End Role="ReadingRoom" Type="Self.ReadingRoom" Multiplicity="1" />
+          <End Role="ReadingRoom_Literature" Type="Self.ReadingRoom_Literature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReadingRoom">
+              <PropertyRef Name="ID_ReadingRoom" />
+            </Principal>
+            <Dependent Role="ReadingRoom_Literature">
+              <PropertyRef Name="ID_ReadingRoom" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Author_Literature">
+          <End Role="Author" Type="Self.Author" Multiplicity="*" />
+          <End Role="Literature" Type="Self.Literature" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="LibraryDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Author" EntityType="Self.Author" />
+          <EntitySet Name="Category" EntityType="Self.Category" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" />
+          <EntitySet Name="Genre" EntityType="Self.Genre" />
+          <EntitySet Name="Issue" EntityType="Self.Issue" />
+          <EntitySet Name="Library" EntityType="Self.Library" />
+          <EntitySet Name="Literature" EntityType="Self.Literature" />
+          <EntitySet Name="Publisher" EntityType="Self.Publisher" />
+          <EntitySet Name="Reader" EntityType="Self.Reader" />
+          <EntitySet Name="ReadingRoom" EntityType="Self.ReadingRoom" />
+          <EntitySet Name="ReadingRoom_Literature" EntityType="Self.ReadingRoom_Literature" />
+          <AssociationSet Name="FK__Reader__ID_Categ__6E01572D" Association="Self.FK__Reader__ID_Categ__6E01572D">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Reader" EntitySet="Reader" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Library" Association="Self.FK_Employee_Library">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Literature_Genre" Association="Self.FK_Literature_Genre">
+            <End Role="Genre" EntitySet="Genre" />
+            <End Role="Literature" EntitySet="Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Librar__08B54D69" Association="Self.FK__Issue__ID_Librar__08B54D69">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Reader__06CD04F7" Association="Self.FK__Issue__ID_Reader__06CD04F7">
+            <End Role="Reader" EntitySet="Reader" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Issue__ID_Readin__07C12930" Association="Self.FK__Issue__ID_Readin__07C12930">
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Li__6383C8BA" Association="Self.FK__ReadingRo__ID_Li__6383C8BA">
+            <End Role="Library" EntitySet="Library" />
+            <End Role="ReadingRoom" EntitySet="ReadingRoom" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Literatur__ID_Pu__72C60C4A" Association="Self.FK__Literatur__ID_Pu__72C60C4A">
+            <End Role="Publisher" EntitySet="Publisher" />
+            <End Role="Literature" EntitySet="Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Li__7D439ABD" Association="Self.FK__ReadingRo__ID_Li__7D439ABD">
+            <End Role="Literature" EntitySet="Literature" />
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReadingRo__ID_Re__7C4F7684" Association="Self.FK__ReadingRo__ID_Re__7C4F7684">
+            <End Role="ReadingRoom" EntitySet="ReadingRoom" />
+            <End Role="ReadingRoom_Literature" EntitySet="ReadingRoom_Literature" />
+          </AssociationSet>
+          <AssociationSet Name="Author_Literature" Association="Self.Author_Literature">
+            <End Role="Author" EntitySet="Author" />
+            <End Role="Literature" EntitySet="Literature" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище LibraryDBModelContainer" CdmEntityContainer="LibraryDBEntities">
+          <EntitySetMapping Name="Author">
+            <EntityTypeMapping TypeName="LibraryDBModel.Author">
+              <MappingFragment StoreEntitySet="Author">
+                <ScalarProperty Name="ID_Author" ColumnName="ID_Author" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Category">
+            <EntityTypeMapping TypeName="LibraryDBModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="ID_Category" ColumnName="ID_Category" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="DepositDiscount" ColumnName="DepositDiscount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employee">
+            <EntityTypeMapping TypeName="LibraryDBModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="ID_Employee" ColumnName="ID_Employee" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="ID_Library" ColumnName="ID_Library" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Genre">
+            <EntityTypeMapping TypeName="LibraryDBModel.Genre">
+              <MappingFragment StoreEntitySet="Genre">
+                <ScalarProperty Name="ID_Genre" ColumnName="ID_Genre" />
+                <ScalarProperty Name="GenreName" ColumnName="GenreName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Issue">
+            <EntityTypeMapping TypeName="LibraryDBModel.Issue">
+              <MappingFragment StoreEntitySet="Issue">
+                <ScalarProperty Name="ID_Issue" ColumnName="ID_Issue" />
+                <ScalarProperty Name="ID_Reader" ColumnName="ID_Reader" />
+                <ScalarProperty Name="ID_ReadingRoom_Literature" ColumnName="ID_ReadingRoom_Literature" />
+                <ScalarProperty Name="ID_Library" ColumnName="ID_Library" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="EndIssueDate" ColumnName="EndIssueDate" />
+                <ScalarProperty Name="Deposit" ColumnName="Deposit" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Library">
+            <EntityTypeMapping TypeName="LibraryDBModel.Library">
+              <MappingFragment StoreEntitySet="Library">
+                <ScalarProperty Name="ID_Library" ColumnName="ID_Library" />
+                <ScalarProperty Name="LibraryName" ColumnName="LibraryName" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Street" ColumnName="Street" />
+                <ScalarProperty Name="House" ColumnName="House" />
+                <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Literature">
+            <EntityTypeMapping TypeName="LibraryDBModel.Literature">
+              <MappingFragment StoreEntitySet="Literature">
+                <ScalarProperty Name="ID_Literature" ColumnName="ID_Literature" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="PublishYear" ColumnName="PublishYear" />
+                <ScalarProperty Name="PagesCount" ColumnName="PagesCount" />
+                <ScalarProperty Name="ID_Publisher" ColumnName="ID_Publisher" />
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="ID_Genre" ColumnName="ID_Genre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Publisher">
+            <EntityTypeMapping TypeName="LibraryDBModel.Publisher">
+              <MappingFragment StoreEntitySet="Publisher">
+                <ScalarProperty Name="ID_Publisher" ColumnName="ID_Publisher" />
+                <ScalarProperty Name="PublisherName" ColumnName="PublisherName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reader">
+            <EntityTypeMapping TypeName="LibraryDBModel.Reader">
+              <MappingFragment StoreEntitySet="Reader">
+                <ScalarProperty Name="ID_Reader" ColumnName="ID_Reader" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="WorkPlace" ColumnName="WorkPlace" />
+                <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+                <ScalarProperty Name="ID_Category" ColumnName="ID_Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReadingRoom">
+            <EntityTypeMapping TypeName="LibraryDBModel.ReadingRoom">
+              <MappingFragment StoreEntitySet="ReadingRoom">
+                <ScalarProperty Name="ID_ReadingRoom" ColumnName="ID_ReadingRoom" />
+                <ScalarProperty Name="ID_Library" ColumnName="ID_Library" />
+                <ScalarProperty Name="RoomName" ColumnName="RoomName" />
+                <ScalarProperty Name="SeatsCount" ColumnName="SeatsCount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReadingRoom_Literature">
+            <EntityTypeMapping TypeName="LibraryDBModel.ReadingRoom_Literature">
+              <MappingFragment StoreEntitySet="ReadingRoom_Literature">
+                <ScalarProperty Name="ID_ReadingRoom_Literature" ColumnName="ID_ReadingRoom_Literature" />
+                <ScalarProperty Name="ID_ReadingRoom" ColumnName="ID_ReadingRoom" />
+                <ScalarProperty Name="ID_Literature" ColumnName="ID_Literature" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Author_Literature" TypeName="LibraryDBModel.Author_Literature" StoreEntitySet="Author_Literature">
+            <EndProperty Name="Author">
+              <ScalarProperty Name="ID_Author" ColumnName="ID_Author" />
+            </EndProperty>
+            <EndProperty Name="Literature">
+              <ScalarProperty Name="ID_Literature" ColumnName="ID_Literature" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
